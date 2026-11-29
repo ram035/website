@@ -1,0 +1,1590 @@
+{
+  "site": {
+    "title": "Ramiro Piedrabuena",
+    "url": "https://ramiropiedrabuena.website",
+    "tagline": "Portfolio",
+    "showLabel": true,
+    "defaultLang": "es",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "tags": {
+      "category": [
+        {
+          "id": "illustration",
+          "es": "Ilustración",
+          "en": "Illustration",
+          "esAuto": false
+        },
+        {
+          "id": "graphic-design",
+          "es": "diseño gráfico",
+          "en": "graphic design",
+          "esAuto": false
+        },
+        {
+          "id": "music-production",
+          "es": "producción musical",
+          "en": "music production",
+          "esAuto": false
+        },
+        {
+          "id": "sound-design",
+          "es": "diseño de sonido",
+          "en": "sound design",
+          "esAuto": false
+        },
+        {
+          "id": "logo-design",
+          "es": "logotipo",
+          "en": "logotype",
+          "esAuto": false
+        },
+        {
+          "id": "icon-design",
+          "es": "ícono",
+          "en": "icon",
+          "esAuto": false
+        }
+      ],
+      "industry": [
+        {
+          "id": "clothing-apparel",
+          "es": "Indumentaria y Vestimenta",
+          "en": "clothing & apparel",
+          "esAuto": false
+        },
+        {
+          "id": "client-work",
+          "es": "proyectos de clientes",
+          "en": "client work",
+          "esAuto": false
+        }
+      ]
+    },
+    "background": {
+      "image": "",
+      "repeat": "repeat",
+      "size": "auto",
+      "sizeCustom": "",
+      "position": "left top",
+      "positionCustom": "",
+      "attachment": "scroll",
+      "color": "#ffffff"
+    },
+    "ui": "clear",
+    "pantalla": {
+      "w": 1920,
+      "h": 914
+    },
+    "atajos": [
+      {
+        "desde": "/keysense/privacy",
+        "hacia": "projects/gavna/privacy-policy.en.html"
+      },
+      {
+        "desde": "/keysense/privacidad",
+        "hacia": "projects/gavna/privacy-policy.es.html"
+      },
+      {
+        "desde": "/keysense/terms",
+        "hacia": "projects/gavna/terms.en.html"
+      },
+      {
+        "desde": "/keysense/terminos",
+        "hacia": "projects/gavna/terms.es.html"
+      }
+    ],
+    "maintenance": {
+      "on": false,
+      "message": {
+        "en": "Website under maintenance, check back soon! Sorry for the inconvenience.",
+        "es": "Sitio en mantenimiento, ¡volvé pronto! Disculpá las molestias."
+      }
+    }
+  },
+  "projects": [
+    {
+      "id": "info",
+      "title": {
+        "es": "INFO",
+        "en": "INFO",
+        "esAuto": false
+      },
+      "subtitle": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "role": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "year": "",
+      "theme": "dark",
+      "tags": {
+        "category": [],
+        "industry": []
+      },
+      "token": {
+        "image": "projects/info/Asset-61.svg",
+        "width": 59,
+        "x": 0.06,
+        "y": 0.108,
+        "rotation": 7,
+        "watercolor": {
+          "on": true,
+          "colors": [
+            "#2272fe",
+            "#1954ba",
+            "#2272fe"
+          ],
+          "blend": "normal",
+          "layer": "under"
+        },
+        "hoverFx": "none",
+        "inkColor": "#000000",
+        "float": true
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "variant": "title",
+          "content": {
+            "es": "Creando experiencias gráficas y audiovisuales",
+            "en": "Crafting graphic & audiovisual experiences",
+            "esAuto": false
+          }
+        },
+        {
+          "type": "text",
+          "variant": "body",
+          "content": {
+            "es": "En resumen, a esto me dedico. Ya sea a través del diseño gráfico y web, la ilustración, la animación, la edición de video o la producción musical, llevo más de 25 años aportando soluciones creativas a clientes de diferentes industrias a nivel global.\n\nEn este sitio comparto una selección de mi trabajo personal y profesional.",
+            "en": "That’s essentially what I do. Call it graphic and web design, illustration, animation, video editing or music production, but creating things has been my passion for over 25 years, working with clients across various industries around the globe.\n\nThis website showcases some of my personal and professional work. If you have any inquires or need help with your project, feel free to reach out!",
+            "esAuto": false
+          }
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "button",
+              "label": {
+                "es": "WHATSAPP",
+                "en": "WHATSAPP",
+                "esAuto": false
+              },
+              "url": {
+                "es": "https://wa.me/59892547075",
+                "en": "https://wa.me/59892547075",
+                "esAuto": true
+              },
+              "newTab": true,
+              "icon": "img/button-icons/whatsapp.webp"
+            },
+            {
+              "type": "button",
+              "label": {
+                "es": "EMAIL",
+                "en": "EMAIL",
+                "esAuto": false
+              },
+              "url": {
+                "es": "mailto:ramiro.piedrabuena@gmail.com",
+                "en": "mailto:ramiro.piedrabuena@gmail.com",
+                "esAuto": true
+              },
+              "newTab": true,
+              "icon": "img/button-icons/email.webp"
+            }
+          ]
+        }
+      ],
+      "kind": "page",
+      "aliases": [
+        "proj0001"
+      ]
+    },
+    {
+      "id": "time-harvest",
+      "title": {
+        "es": "Time Harvest",
+        "en": "",
+        "esAuto": false
+      },
+      "subtitle": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "role": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "year": "",
+      "theme": "dark",
+      "tags": {
+        "category": [
+          "illustration",
+          "graphic-design",
+          "sound-design"
+        ],
+        "industry": []
+      },
+      "token": {
+        "image": "projects/time-harvest/Asset-62.svg",
+        "width": 37,
+        "x": 0.532,
+        "y": 0.397,
+        "rotation": 0,
+        "hoverFx": "none",
+        "inkColor": "#000000",
+        "float": true,
+        "watercolor": {
+          "on": true,
+          "colors": [
+            "#fcd4b5",
+            "#c7a17f",
+            "#fcd4b5"
+          ],
+          "blend": "normal",
+          "layer": "under"
+        }
+      },
+      "blocks": [
+        {
+          "type": "embed",
+          "provider": "vimeo",
+          "url": "",
+          "code": "<iframe src=\"https://player.vimeo.com/video/1214927813?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479\" width=\"1080\" height=\"1350\" frameborder=\"0\" allow=\"autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" title=\"Time Harvest\"></iframe>",
+          "full": false,
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "type": "image",
+          "src": "projects/time-harvest/feat-00.png",
+          "caption": {
+            "es": "",
+            "en": "",
+            "esAuto": true
+          },
+          "reveal": "right"
+        },
+        {
+          "type": "image",
+          "src": "projects/time-harvest/feat-01.png",
+          "caption": {
+            "es": "",
+            "en": "",
+            "esAuto": true
+          }
+        },
+        {
+          "type": "row",
+          "columns": 3,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/time-harvest/feat-02.png",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "bottom"
+            },
+            {
+              "type": "image",
+              "src": "projects/time-harvest/feat-03.png",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "top"
+            },
+            {
+              "type": "image",
+              "src": "projects/time-harvest/feat-04.png",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "bottom"
+            }
+          ]
+        }
+      ],
+      "kind": "project",
+      "aliases": [
+        "proj0002"
+      ]
+    },
+    {
+      "id": "neosurrealism-study-001",
+      "title": {
+        "es": "Neosurrealism Study 001",
+        "en": "",
+        "esAuto": false
+      },
+      "subtitle": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "role": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "year": "",
+      "theme": "dark",
+      "tags": {
+        "category": [
+          "illustration",
+          "graphic-design",
+          "music-production",
+          "sound-design"
+        ],
+        "industry": []
+      },
+      "token": {
+        "image": "projects/neosurrealism-study-001/Asset-48.svg",
+        "width": 32,
+        "x": 0.503,
+        "y": 0.444,
+        "rotation": 22,
+        "hoverFx": "none",
+        "inkColor": "#000000",
+        "watercolor": {
+          "on": true,
+          "colors": [
+            "#eb4440",
+            "#ff4643",
+            "#fcb279"
+          ],
+          "blend": "normal",
+          "layer": "under",
+          "opacity": 1,
+          "freeExpansion": false
+        },
+        "float": true,
+        "strokeLoop": false
+      },
+      "blocks": [
+        {
+          "type": "embed",
+          "provider": "raw",
+          "url": "",
+          "code": "<iframe src=\"https://player.vimeo.com/video/1229690078?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479\" width=\"1080\" height=\"1350\" frameborder=\"0\" allow=\"autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" title=\"Neosurrealism Study 001\"></iframe>",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/neosurrealism-study-001/post-01.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "right"
+            },
+            {
+              "type": "image",
+              "src": "projects/neosurrealism-study-001/post-02.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "right"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/neosurrealism-study-001/post-03.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            },
+            {
+              "type": "image",
+              "src": "projects/neosurrealism-study-001/post-04.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/neosurrealism-study-001/post-05.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "bottom"
+            },
+            {
+              "type": "image",
+              "src": "projects/neosurrealism-study-001/post-06.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "bottom"
+            }
+          ]
+        }
+      ],
+      "kind": "project",
+      "aliases": [
+        "proj0003"
+      ]
+    },
+    {
+      "id": "surreal-sports-001",
+      "title": {
+        "es": "Surreal Sports 001",
+        "en": "",
+        "esAuto": false
+      },
+      "subtitle": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "role": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "year": "",
+      "theme": "dark",
+      "tags": {
+        "category": [
+          "illustration",
+          "graphic-design"
+        ],
+        "industry": []
+      },
+      "token": {
+        "image": "projects/surreal-sports-001/Asset-64.svg",
+        "width": 51,
+        "x": 0.51,
+        "y": 0.522,
+        "rotation": 0,
+        "hoverFx": "none",
+        "inkColor": "#000000",
+        "float": true,
+        "watercolor": {
+          "on": true,
+          "colors": [
+            "#426e07",
+            "#48b432",
+            "#365a06"
+          ],
+          "blend": "normal",
+          "layer": "under"
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "variant": "title",
+          "content": {
+            "es": "\"Surreal Sports\"",
+            "en": "\"Surreal Sports\"",
+            "esAuto": false
+          }
+        },
+        {
+          "type": "text",
+          "variant": "body",
+          "content": {
+            "es": "Esta ilustración surrealista isométrica fusiona esgrima y billar en un espacio interior de poca luz y suelo cuadriculado. Muestra a dos esgrimistas con traje blanco y zapatillas rojas alrededor de una mesa de billar redonda, que contiene cubos de colores numerados en lugar de bolas tradicionales. Un esgrimista en postura de ataque usa su florete como taco para golpear un cubo blanco, mientras el otro observa con los brazos cruzados apoyado en su arma. Los tonos oscuros y texturizados de la obra contrastan con los colores vivos de la mesa y el calzado, creando una atmósfera silenciosa, absurda y onírica.",
+            "en": "This isometric surreal illustration in image_1.png blends fencing and billiards in a dimly lit, tiled indoor space. It features two fencers in white gear and red sneakers gathered around a round, green-topped pool table, which contains colorful numbered cubes instead of traditional balls. One fencer is in an active stance, using their foil sword as a pool cue to strike a white cube, while the other stands with arms crossed, leaning on their sword as they watch the bizarre game unfold. The artwork’s muted, textured dark tones contrast with the bright reds and yellows on the table and shoes, creating a quiet, absurd, and dreamlike atmosphere.",
+            "esAuto": false
+          }
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/surreal-sports-001/surreal-sports.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            },
+            {
+              "type": "image",
+              "src": "projects/surreal-sports-001/surreal-sports-detail-1.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            }
+          ]
+        }
+      ],
+      "kind": "project",
+      "aliases": [
+        "proj0004"
+      ]
+    },
+    {
+      "id": "neosurrealism-study-002",
+      "title": {
+        "es": "Neosurrealism Study 002",
+        "en": "Neosurrealism Study 002",
+        "esAuto": false
+      },
+      "subtitle": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "role": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "year": "",
+      "theme": "dark",
+      "tags": {
+        "category": [
+          "illustration",
+          "graphic-design"
+        ],
+        "industry": []
+      },
+      "token": {
+        "image": "projects/neosurrealism-study-002/Asset-87.svg",
+        "width": 21,
+        "x": 0.473,
+        "y": 0.437,
+        "rotation": -22,
+        "hoverFx": "none",
+        "inkColor": "#000000",
+        "float": true,
+        "watercolor": {
+          "on": true,
+          "colors": [
+            "#a0be00",
+            "#ffad3c",
+            "#007690"
+          ],
+          "blend": "normal",
+          "layer": "under",
+          "freeExpansion": true
+        }
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "src": "projects/neosurrealism-study-002/neosurrealism-study-002.webp",
+          "caption": {
+            "es": "",
+            "en": "",
+            "esAuto": true
+          }
+        },
+        {
+          "type": "image",
+          "src": "projects/neosurrealism-study-002/neosurrealism-study-002-detail-001.webp",
+          "caption": {
+            "es": "",
+            "en": "",
+            "esAuto": true
+          },
+          "reveal": "right"
+        },
+        {
+          "type": "image",
+          "src": "projects/neosurrealism-study-002/neosurrealism-study-002-detail-002.webp",
+          "caption": {
+            "es": "",
+            "en": "",
+            "esAuto": true
+          }
+        },
+        {
+          "type": "image",
+          "src": "projects/neosurrealism-study-002/neosurrealism-study-002-detail-003.webp",
+          "caption": {
+            "es": "",
+            "en": "",
+            "esAuto": true
+          },
+          "reveal": "right"
+        }
+      ],
+      "kind": "project",
+      "aliases": [
+        "proj0005"
+      ]
+    },
+    {
+      "id": "self-spreading-virus",
+      "title": {
+        "es": "Self Spreading Virus",
+        "en": "Self Spreading Virus",
+        "esAuto": false
+      },
+      "subtitle": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "role": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "year": "",
+      "theme": "dark",
+      "tags": {
+        "category": [
+          "illustration",
+          "graphic-design"
+        ],
+        "industry": [
+          "clothing-apparel"
+        ]
+      },
+      "token": {
+        "image": "projects/self-spreading-virus/Asset-54.svg",
+        "width": 69,
+        "x": 0.495,
+        "y": 0.362,
+        "rotation": 9,
+        "watercolor": {
+          "on": true,
+          "colors": [
+            "#d9a685",
+            "#f26649",
+            "#382f3b"
+          ],
+          "blend": "normal",
+          "layer": "under",
+          "opacity": 0.8,
+          "freeExpansion": false
+        },
+        "hoverFx": "none",
+        "inkColor": "#000000",
+        "strokeLoop": false,
+        "float": true
+      },
+      "blocks": [
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/self-spreading-virus/self-spreading-virus-001.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            },
+            {
+              "type": "image",
+              "src": "projects/self-spreading-virus/self-spreading-virus-002.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "right"
+            }
+          ]
+        }
+      ],
+      "kind": "project",
+      "aliases": [
+        "proj0006"
+      ]
+    },
+    {
+      "id": "human-genealogy-reconstruction",
+      "title": {
+        "es": "Human Genealogy Reconstruction",
+        "en": "Human Genealogy Reconstruction",
+        "esAuto": false
+      },
+      "subtitle": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "role": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "year": "",
+      "theme": "dark",
+      "tags": {
+        "category": [
+          "graphic-design",
+          "illustration"
+        ],
+        "industry": [
+          "clothing-apparel"
+        ]
+      },
+      "token": {
+        "image": "projects/human-genealogy-reconstruction/Asset-56.svg",
+        "width": 69,
+        "x": 0.566,
+        "y": 0.353,
+        "rotation": -16,
+        "watercolor": {
+          "on": true,
+          "colors": [
+            "#ff5221",
+            "#aa3a1a",
+            "#ff5221"
+          ],
+          "blend": "normal",
+          "layer": "under",
+          "opacity": 0.8
+        },
+        "hoverFx": "none",
+        "inkColor": "#000000",
+        "float": true
+      },
+      "blocks": [
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "video",
+              "src": "projects/human-genealogy-reconstruction/Comp-1.mp4",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            },
+            {
+              "type": "image",
+              "src": "projects/human-genealogy-reconstruction/human-genealogy-reconstruction-002.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "projects/human-genealogy-reconstruction/human-genealogy-reconstruction-001.webp",
+          "caption": {
+            "es": "",
+            "en": "",
+            "esAuto": true
+          },
+          "reveal": "bottom"
+        }
+      ],
+      "kind": "project",
+      "aliases": [
+        "proj0007"
+      ]
+    },
+    {
+      "id": "proj0001",
+      "title": {
+        "es": "Heimwerker",
+        "en": "Heimwerker-shop24",
+        "esAuto": false
+      },
+      "subtitle": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "role": {
+        "es": "Heimwerker-shop24",
+        "en": "Heimwerker-shop24",
+        "esAuto": true
+      },
+      "year": "2017",
+      "theme": "dark",
+      "tags": {
+        "category": [
+          "logo-design",
+          "icon-design",
+          "graphic-design"
+        ],
+        "industry": [
+          "client-work"
+        ]
+      },
+      "token": {
+        "image": "projects/proj0001/Asset-86.svg",
+        "width": 18,
+        "x": 0.573,
+        "y": 0.433,
+        "rotation": 110,
+        "watercolor": {
+          "on": true,
+          "colors": [
+            "#7fa555",
+            "#5c892c",
+            "#477415"
+          ],
+          "blend": "normal",
+          "layer": "under",
+          "freeExpansion": true
+        },
+        "hoverFx": "none",
+        "inkColor": "#000000",
+        "float": true
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "variant": "body",
+          "content": {
+            "es": "Logo design and custom iconography for heimwerker-SHOP24, an e-commerce store dedicated to DIY tools, home improvement, and garden supplies in Nord Westfalia (Germany). The scope of work included crafting the primary logo and designing a custom icon set for their online platform.",
+            "en": "Logo design and custom iconography for heimwerker-SHOP24, an e-commerce store dedicated to DIY tools, home improvement, and garden supplies in Nord Westfalia (Germany). The scope of work included crafting the primary logo and designing a custom icon set for their online platform.",
+            "esAuto": true
+          }
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/proj0001/Heimwerker-01.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "right"
+            },
+            {
+              "type": "image",
+              "src": "projects/proj0001/Heimwerker-02.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/proj0001/Heimwerker-03.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "right"
+            },
+            {
+              "type": "image",
+              "src": "projects/proj0001/Heimwerker-04.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/proj0001/Heimwerker-05.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "right"
+            },
+            {
+              "type": "image",
+              "src": "projects/proj0001/Heimwerker-06.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/proj0001/Heimwerker-07.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            },
+            {
+              "type": "image",
+              "src": "projects/proj0001/Heimwerker-08-1.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            }
+          ]
+        }
+      ],
+      "kind": "project"
+    },
+    {
+      "id": "proj0002",
+      "title": {
+        "es": "Crypto.fashion",
+        "en": "Cryptofashion",
+        "esAuto": false
+      },
+      "subtitle": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "role": {
+        "es": "Crypto Fashion",
+        "en": "Crypto Fashion",
+        "esAuto": true
+      },
+      "year": "2021",
+      "theme": "dark",
+      "tags": {
+        "category": [
+          "logo-design",
+          "graphic-design"
+        ],
+        "industry": [
+          "client-work"
+        ]
+      },
+      "token": {
+        "image": "projects/proj0002/Asset-72.svg",
+        "width": 57,
+        "x": 0.522,
+        "y": 0.291,
+        "rotation": -20,
+        "hoverFx": "none",
+        "inkColor": "#000000",
+        "float": true,
+        "watercolor": {
+          "on": true,
+          "colors": [
+            "#4ccc63",
+            "#2e9941",
+            "#4ccc63"
+          ],
+          "blend": "normal",
+          "layer": "under"
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "variant": "body",
+          "content": {
+            "es": "Cryptofashion diseñaba y distribuía productos de moda originales que se comerciaban con criptomonedas. Me encargaron el diseño de su logotipo.",
+            "en": "Cryptofashion designed and delivered original fashion products traded in cryptocurrencies. I was commissioned to design their logotype.",
+            "esAuto": false
+          }
+        },
+        {
+          "type": "button",
+          "label": {
+            "es": "Cryptofashion en X",
+            "en": "Cryptofashion on X",
+            "esAuto": false
+          },
+          "url": {
+            "es": "https://x.com/cryptofashion",
+            "en": "https://x.com/cryptofashion",
+            "esAuto": true
+          },
+          "newTab": true,
+          "icon": "img/button-icons/social-01.webp"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/proj0002/Asset-1.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            },
+            {
+              "type": "image",
+              "src": "projects/proj0002/Asset-2.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/proj0002/Asset-3.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            },
+            {
+              "type": "image",
+              "src": "projects/proj0002/Asset-4.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            }
+          ]
+        }
+      ],
+      "kind": "project"
+    },
+    {
+      "id": "proj0003",
+      "title": {
+        "es": "Burst",
+        "en": "Burst",
+        "esAuto": false
+      },
+      "subtitle": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "role": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "year": "2026",
+      "theme": "dark",
+      "tags": {
+        "category": [
+          "illustration",
+          "graphic-design"
+        ],
+        "industry": [
+          "clothing-apparel"
+        ]
+      },
+      "token": {
+        "image": "projects/proj0003/Asset-53.svg",
+        "width": 69,
+        "x": 0.447,
+        "y": 0.345,
+        "rotation": -24,
+        "hoverFx": "none",
+        "inkColor": "#000000",
+        "float": true,
+        "watercolor": {
+          "on": true,
+          "colors": [
+            "#b0ff30",
+            "#97d819",
+            "#b0ff30"
+          ],
+          "blend": "normal",
+          "layer": "under",
+          "opacity": 0.8,
+          "freeExpansion": false
+        },
+        "strokeLoop": false
+      },
+      "blocks": [
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/proj0003/cars-001.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "right"
+            },
+            {
+              "type": "image",
+              "src": "projects/proj0003/cars-003-2.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "top"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/proj0003/cars-002.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "right"
+            },
+            {
+              "type": "image",
+              "src": "projects/proj0003/cars-004-1.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              },
+              "reveal": "top"
+            }
+          ]
+        }
+      ],
+      "kind": "project"
+    },
+    {
+      "id": "proj0004",
+      "title": {
+        "es": "Andrés Irasuste Psicología Hoy",
+        "en": "Psicoterapia Hoy",
+        "esAuto": false
+      },
+      "subtitle": {
+        "es": "Andrés Irasuste Psicólogo",
+        "en": "Andrés Irasuste Psicólogo",
+        "esAuto": true
+      },
+      "role": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "year": "2019",
+      "theme": "dark",
+      "tags": {
+        "category": [],
+        "industry": []
+      },
+      "token": {
+        "image": "projects/proj0004/Asset-85.svg",
+        "width": 49,
+        "x": 0.436,
+        "y": 0.418,
+        "rotation": -9,
+        "hoverFx": "none",
+        "inkColor": "#000000",
+        "float": true,
+        "watercolor": {
+          "on": true,
+          "colors": [
+            "#23ecc2",
+            "#2b9ce3",
+            "#3064fb"
+          ],
+          "blend": "normal",
+          "layer": "under",
+          "freeExpansion": true
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "variant": "body",
+          "content": {
+            "es": "Dar el primer paso en salud mental suele estar acompañado de dudas, indecisión y postergación. Con esto en mente, creamos el concepto \"Hoy\" para la marca del psicólogo Andrés Irasuste: un llamado a la acción que busca transformar la duda en decisión.\n\nDiseñamos el logotipo y piezas gráficas para redes sociales enfocados en transmitir cercanía, priorizando el bienestar presente sin dejarlo para después.",
+            "en": "Taking the first step in mental health care is often met with hesitation, self-doubt, and procrastination. With this in mind, we built the brand concept \"Hoy\" (Today) for psychologist Andrés Irasuste—a call to action designed to transform uncertainty into action.\n\nWe crafted the logo and social media design system to feel approachable and reassuring, encouraging people to prioritize their well-being now rather than putting it off.\n",
+            "esAuto": false
+          }
+        },
+        {
+          "type": "row",
+          "columns": 3,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/proj0004/Asset-1.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            },
+            {
+              "type": "image",
+              "src": "projects/proj0004/Asset-3.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            },
+            {
+              "type": "image",
+              "src": "projects/proj0004/Asset-4.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/proj0004/andres-irasuste-post-001-01-1.jpg",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            },
+            {
+              "type": "image",
+              "src": "projects/proj0004/andres-irasuste-post-001-02-1.jpg",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/proj0004/andres-irasuste-post-001-03-1.jpg",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            },
+            {
+              "type": "image",
+              "src": "projects/proj0004/andres-irasuste-post-002-01.jpg",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            }
+          ]
+        }
+      ],
+      "kind": "project"
+    },
+    {
+      "id": "gavna",
+      "title": {
+        "es": "Keysense",
+        "en": "Gavna",
+        "esAuto": false
+      },
+      "subtitle": {
+        "es": "App de composición musical",
+        "en": "Tools for creative work",
+        "esAuto": false
+      },
+      "role": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "year": "2026",
+      "theme": "dark",
+      "tags": {
+        "category": [],
+        "industry": []
+      },
+      "token": {
+        "image": "projects/gavna/Asset-58.svg",
+        "width": 57,
+        "x": 0.478,
+        "y": 0.278,
+        "rotation": 0,
+        "watercolor": {
+          "on": true,
+          "colors": [
+            "#ff2c4a",
+            "#39d1e3",
+            "#6d427d"
+          ],
+          "blend": "normal",
+          "layer": "under",
+          "opacity": 0.9
+        },
+        "float": true
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "variant": "body",
+          "content": {
+            "es": "Gavna es un proyecto personal para desarrollar aplicaciones relacionadas con música, diseño y producción audiovisual. Su producto lanzamiento es Gavna Music Composer, útil para ayudar en especial a compositores musicales que trabajan con DAW's.",
+            "en": "Gavna is a personal project dedicated to developing applications for music, design, and audiovisual production. Its flagship product is Gavna Music Composer, designed specifically to assist music composers working with DAWs.",
+            "esAuto": false
+          }
+        },
+        {
+          "type": "image",
+          "src": "projects/gavna/eng-memory-bank-1.jpg",
+          "caption": {
+            "es": "",
+            "en": "",
+            "esAuto": true
+          }
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "button",
+              "label": {
+                "es": "SITIO WEB OFICIAL",
+                "en": "OFFICIAL WEBSITE",
+                "esAuto": false
+              },
+              "url": {
+                "es": "https://gavna.digital/es/",
+                "en": "https://gavna.digital",
+                "esAuto": false
+              },
+              "newTab": true
+            },
+            {
+              "type": "button",
+              "label": {
+                "es": "MICROSOFT STORE",
+                "en": "MICROSOFT STORE",
+                "esAuto": false
+              },
+              "url": {
+                "es": "https://apps.microsoft.com/detail/9nz202d59tvx?hl=en-US&gl=UY",
+                "en": "https://apps.microsoft.com/detail/9nz202d59tvx?hl=en-US&gl=UY",
+                "esAuto": false
+              },
+              "newTab": true
+            }
+          ]
+        }
+      ],
+      "kind": "page",
+      "aliases": [
+        "proj0005",
+        "keysense"
+      ]
+    },
+    {
+      "id": "proj0005",
+      "title": {
+        "es": "Spaceship",
+        "en": "",
+        "esAuto": false
+      },
+      "subtitle": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "role": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "year": "",
+      "theme": "dark",
+      "tags": {
+        "category": [],
+        "industry": []
+      },
+      "token": {
+        "image": "projects/proj0005/Asset-80.svg",
+        "width": 69,
+        "x": 0.543,
+        "y": 0.482,
+        "rotation": -12,
+        "float": true,
+        "watercolor": {
+          "on": true,
+          "colors": [
+            "#fad9ff",
+            "#9b83a8",
+            "#74567d"
+          ],
+          "blend": "normal",
+          "layer": "under",
+          "opacity": 0.9
+        }
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "variant": "title",
+          "content": {
+            "es": "\"Spaceship\" Diseño de remera",
+            "en": "\"Spaceship\" T-shirt design",
+            "esAuto": false
+          }
+        },
+        {
+          "type": "text",
+          "variant": "body",
+          "content": {
+            "es": "Remera de manga corta y cuello redondo en color gris oscuro. Presenta un gráfico central de ciencia ficción en tonos púrpuras y grises apagados.\n\nLa estampa muestra una nave espacial futurista rodeada por una interfaz técnica de varios paneles, que incluye pantallas de radar, indicadores, texto tipo esquema y gráficos digitales, creando una estética de plano o interfaz de usuario. La ilustración tiene un acabado mate sutil que se integra naturalmente con la tela.",
+            "en": "A dark slate-grey, short-sleeve crewneck t-shirt featuring a central sci-fi graphic in muted purple and grey tones.\n\nThe print depicts a futuristic spaceship surrounded by a multi-panel technical interface, including radar screens, gauge dials, schematic-style text, and digital charts, creating a blueprint or UI-style aesthetic. The illustration has a subtle, matte finish that blends naturally with the fabric.",
+            "esAuto": false
+          }
+        },
+        {
+          "type": "row",
+          "columns": 2,
+          "cells": [
+            {
+              "type": "image",
+              "src": "projects/proj0005/spaceship-001.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            },
+            {
+              "type": "image",
+              "src": "projects/proj0005/spaceship-002.webp",
+              "caption": {
+                "es": "",
+                "en": "",
+                "esAuto": true
+              }
+            }
+          ]
+        }
+      ],
+      "kind": "project"
+    },
+    {
+      "id": "proj0006",
+      "title": {
+        "es": "Christiane Prange - The Agility Alphabet",
+        "en": "",
+        "esAuto": false
+      },
+      "subtitle": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "role": {
+        "es": "",
+        "en": "",
+        "esAuto": true
+      },
+      "year": "",
+      "theme": "dark",
+      "tags": {
+        "category": [],
+        "industry": []
+      },
+      "token": {
+        "image": "",
+        "width": 200,
+        "x": 0.5,
+        "y": 0.5,
+        "rotation": 0
+      },
+      "blocks": [],
+      "kind": "project"
+    }
+  ]
+}
