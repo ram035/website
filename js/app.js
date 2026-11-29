@@ -12,7 +12,7 @@
   var stageUi = document.getElementById("stageUi");
 
   var data       = null;
-  var thumbnails = [];        // { p, el, img, fb, sp }
+  var thumbnails = [];        // { p, el, img, fb, sp, titulo, cats }
   var lastOrigin = null;
 
   /* ---------------- helpers ---------------- */
@@ -49,6 +49,29 @@
       }
     }
     return null;
+  }
+
+  /* ---------------- texto que aparece sobre la miniatura ---------------- */
+
+  /* El nombre del proyecto en el idioma actual. Si falta en ese idioma se usa
+     el del otro: es un nombre propio y es mejor que dejar el velo vacío. */
+  function nombreDe(p) {
+    var t = p.title;
+    return I18N.tx(t) || (t && (t.es || t.en)) || p.id;
+  }
+
+  function categoriasDe(p) {
+    var vocabulario = siteTags("category");
+    return projectTags(p, "category").map(function (id) {
+      return I18N.tx(vocabulario.filter(function (x) { return x.id === id; })[0]);
+    }).filter(Boolean).join(" · ");
+  }
+
+  function pintarInfo(t) {
+    var cats = categoriasDe(t.p);
+    t.titulo.textContent = nombreDe(t.p);
+    t.cats.textContent = cats;
+    t.cats.hidden = !cats;
   }
 
   /* ---------------- construcción de thumbnails ---------------- */
@@ -94,12 +117,25 @@
     }
     btn.appendChild(fb);
 
+    var info = document.createElement("span");
+    info.className = "thumbnail__info";
+    info.setAttribute("aria-hidden", "true");   // el botón ya tiene su aria-label
+    var titulo = document.createElement("span");
+    titulo.className = "thumbnail__title";
+    var cats = document.createElement("span");
+    cats.className = "thumbnail__cats";
+    info.appendChild(titulo);
+    info.appendChild(cats);
+    btn.appendChild(info);
+
     btn.addEventListener("click", function () {
       openProject(p.id);
     });
 
     layer.appendChild(btn);
-    return { p: p, el: btn, img: img, fb: fb, sp: sp };
+    var t = { p: p, el: btn, img: img, fb: fb, sp: sp, titulo: titulo, cats: cats };
+    pintarInfo(t);
+    return t;
   }
 
   function render() {
@@ -422,6 +458,7 @@
       t.el.setAttribute("aria-label", (I18N.t("openProject") || "Abrir proyecto") + ": " + (name || t.p.id));
       if (t.img) t.img.alt = name || "";
       if (t.sp) t.sp.textContent = name || t.p.id;
+      pintarInfo(t);
     });
 
     labelFilters();

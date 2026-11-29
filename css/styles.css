@@ -90,13 +90,7 @@ body.is-project-open{ overflow:hidden; }
   box-sizing:border-box;
   -webkit-user-select:none;
   user-select:none;
-  transition:background-color .2s ease, opacity .35s ease, filter .35s ease;
-}
-
-/* Comportamiento básico on hover */
-.thumbnail:hover{
-  background-color:var(--ui-fill-hover);
-  z-index:1;
+  transition:opacity .35s ease, filter .35s ease;
 }
 
 .thumbnail:focus-visible{
@@ -118,17 +112,12 @@ body.is-project-open{ overflow:hidden; }
   pointer-events:none;
   -webkit-user-drag:none;
   user-select:none;
-  transition:transform .25s ease;
 }
 
 .thumbnail__img--contain{
   object-fit:contain;
   padding:24px;
   box-sizing:border-box;
-}
-
-.thumbnail:hover .thumbnail__img{
-  transform:scale(1.04);
 }
 
 /* Fallback si no hay imagen */
@@ -148,6 +137,45 @@ body.is-project-open{ overflow:hidden; }
   text-align:center;
 }
 
+/* Al pasar el cursor: la miniatura se oscurece y aparecen el nombre del
+   proyecto y, más chicas, sus categorías (el texto lo arma app.js). */
+.thumbnail__info{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:16px;
+  background:rgba(10,14,16,.76);
+  color:#fff;
+  text-align:center;
+  overflow-wrap:anywhere;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .35s ease;
+}
+.thumbnail__title{
+  font-size:17px;
+  font-weight:600;
+  line-height:1.25;
+}
+.thumbnail__cats{
+  font-size:10px;
+  line-height:1.6;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  opacity:.8;
+}
+/* Sólo con mouse: en pantallas táctiles el toque abre el proyecto y el velo
+   quedaría pegado. Con teclado aparece al enfocar la miniatura. */
+@media (hover: hover){
+  .thumbnail:hover .thumbnail__info{ opacity:1; }
+}
+.thumbnail:focus-visible .thumbnail__info{ opacity:1; }
+.thumbnail:focus-visible{ outline-color:#fff; }
+
 /* Thumbnail filtrada por hashtag */
 .thumbnail.is-filtered-out{
   opacity:.12;
@@ -165,12 +193,14 @@ body.is-project-open{ overflow:hidden; }
   .thumbnail__img--contain{
     padding:16px;
   }
+  .thumbnail__info{ gap:7px; padding:10px; }
+  .thumbnail__title{ font-size:14px; }
+  .thumbnail__cats{ font-size:9px; letter-spacing:.08em; }
 }
 
 @media (prefers-reduced-motion: reduce){
   .thumbnail{ transition:none !important; }
-  .thumbnail:hover, .thumbnail:active{ transform:none !important; }
-  .thumbnail:hover .thumbnail__img{ transform:none !important; }
+  .thumbnail__info{ transition:none; }
 }
 
 /* ---------- UI de la superficie ---------- */
