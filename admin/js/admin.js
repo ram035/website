@@ -157,6 +157,44 @@
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
 
+  /* ---------------- página BIO ----------------
+     Subpágina fija, sin token: sólo se abre desde el botón BIO del sitio
+     (BIO_PAGINA en js/app.js). Si no existe, el panel la crea; no se puede
+     eliminar, renombrar ni cambiar de tipo. */
+  var BIO_ID = "bio";
+
+  function esBio(p) { return !!p && p.id === BIO_ID; }
+
+  // devuelve true si tuvo que crearla o corregirla (hay que guardar)
+  function asegurarBio() {
+    var bio = data.projects.filter(esBio)[0];
+    if (bio) {
+      bio.token = bio.token || {};
+      if (bio.kind === "page" && bio.token.show === false) return false;
+      bio.kind = "page";
+      bio.token.show = false;
+      return true;
+    }
+    // la primera vez arranca con una copia del contenido de INFO, si existe
+    var info = data.projects.filter(function (p) { return p.id === "info"; })[0];
+    var bloques = info && info.blocks && info.blocks.length
+      ? JSON.parse(JSON.stringify(info.blocks))
+      : [{ type: "text", variant: "body", content: { es: "", en: "", esAuto: false } }];
+    data.projects.unshift({
+      id: BIO_ID,
+      kind: "page",
+      title: { es: "Bio", en: "Bio", esAuto: false },
+      subtitle: { es: "", en: "", esAuto: true },
+      role: { es: "", en: "", esAuto: true },
+      year: "",
+      theme: info && info.theme === "light" ? "light" : "dark",
+      tags: { category: [], industry: [] },
+      token: { image: "", show: false },
+      blocks: bloques
+    });
+    return true;
+  }
+
   function current() {
     return data.projects.filter(function (p) { return p.id === currentId; })[0] || null;
   }
@@ -382,7 +420,8 @@
       var marcas = [];
       if (p.kind === "page") marcas.push("subpágina");
       if (p.kind === "html") marcas.push("página HTML");
-      if (p.token && p.token.show === false) marcas.push("sin token");
+      if (esBio(p)) marcas.push("botón BIO");
+      else if (p.token && p.token.show === false) marcas.push("sin token");
       txt.querySelector(".pitem__id").textContent = p.id + (marcas.length ? " · " + marcas.join(" · ") : "");
       b.appendChild(txt);
 
@@ -406,7 +445,7 @@
     if (p && elPaginas) elPaginas.hidden = true;
     elEmpty.hidden = !!p || !elSite.hidden;
     elEditor.hidden = !p;
-    $("btnDelete").disabled = !p;
+    $("btnDelete").disabled = !p || esBio(p);
     $("btnPreview").disabled = !p;
     $("btnSave").disabled = !dirty;
     if (dirty) setStatus("sin guardar", "is-dirty"); else setStatus("listo");
@@ -509,9 +548,15 @@
     $("cardHtml").hidden = k !== "html";
     $("cardToken").hidden = !conToken;
 
+    $("fKind").disabled = $("fShowToken").disabled = $("btnRename").disabled = esBio(p);
+
     var aviso = $("kindHint");
     aviso.hidden = true;
-    if (!conToken) {
+    if (esBio(p)) {
+      aviso.hidden = false;
+      aviso.textContent = "Se abre desde el botón BIO del sitio. No tiene token en la superficie " +
+                          "y no se puede eliminar ni renombrar.";
+    } else if (!conToken) {
       var llegan = quienesEnlazan(p);
       aviso.hidden = false;
       aviso.textContent = llegan.length
@@ -2300,7 +2345,13 @@
     var aviso = "¿Eliminar “" + (mlAny(p.title) || p.id) + "” del sitio?";
     if (dirty) aviso += "\n\nOjo: hay cambios sin guardar en el panel y se van a perder. Cancelá y guardá primero si los querés conservar.";
     if (!confirm(aviso)) return;
-    var withFiles = confirm("¿Borrar también la carpeta projects/" + p.id + " con sus archivos?\n\nAceptar = borrar archivos · Cancelar = conservarlos");
+    var otras = data.projects.filter(function (o) {
+      return o !== p && JSON.stringify(o).indexOf("projects/" + p.id + "/") >= 0;
+    }).map(function (o) { return mlAny(o.title) || o.id; });
+    var withFiles = confirm("¿Borrar también la carpeta projects/" + p.id + " con sus archivos?" +
+      (otras.length ? "\n\nOjo: estas páginas usan archivos de esa carpeta: " + otras.join(", ") +
+                      ". Cancelá para conservarlos." : "") +
+      "\n\nAceptar = borrar archivos · Cancelar = conservarlos");
     fetch(API + "/project?id=" + encodeURIComponent(p.id) + (withFiles ? "&files=1" : ""), { method: "DELETE" })
       .then(function (r) { return r.json(); })
       .then(function () {
@@ -3260,6 +3311,7 @@
     return getJSON(API + "/projects").then(function (json) {
       data = normalize(json);
       if (!Array.isArray(data.projects)) data.projects = [];
+      var faltabaBio = asegurarBio();
       rutasGuardadas = rutasDe(data);
       if (!data.site.pantalla && data.projects.length) {
         // todavía no hay referencia: la composición se armó en esta pantalla
@@ -3271,6 +3323,8 @@
       renderList();
       ajustarMini();
       pintarFondoMini();
+      // se guarda en el momento: así queda aunque después se elimine otra página
+      if (faltabaBio) { markDirty(); return saveAll(); }
     });
   }
 

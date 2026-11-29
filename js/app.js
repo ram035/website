@@ -6,9 +6,9 @@
   "use strict";
 
   var DATA_URL = "data/projects.json";
-  /* id de la página que abre el botón BIO. Se edita desde el panel como
-     cualquier otra página. */
-  var BIO_PAGINA = "info";
+  /* id de la página que abre el botón BIO: una subpágina sin token que el
+     panel crea sola y se edita desde ahí (BIO_ID en admin/js/admin.js). */
+  var BIO_PAGINA = "bio";
 
   var stage   = document.getElementById("stage");
   var layer   = document.getElementById("tokens");
