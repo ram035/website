@@ -20,6 +20,7 @@
       prevProject: "Proyecto anterior",
       nextProject: "Proyecto siguiente",
       back:        "volver a la página de inicio",
+      bio:         "Bio: biografía",
       audioPlayer: "Reproductor de audio",
       video:       "Video",
       loadError:   "No se pudo cargar <code>data/projects.json</code>.<br>" +
@@ -35,6 +36,7 @@
       prevProject: "Previous project",
       nextProject: "Next project",
       back:        "back to home page",
+      bio:         "Bio: biography",
       audioPlayer: "Audio player",
       video:       "Video",
       loadError:   "Could not load <code>data/projects.json</code>.<br>" +

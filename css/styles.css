@@ -290,6 +290,24 @@ body.en-mantenimiento #btnReset{ display:none !important; }
 }
 .stage-ui__btn:hover{ background:var(--ui-fill-hover); }
 
+/* ENG, ESP y BIO miden exactamente lo mismo */
+.stage-ui__langs .stage-ui__btn{ width:4.7em; padding-inline:0; text-align:center; }
+
+/* BIO: mismo tamaño que ENG/ESP, relleno sólido para distinguirse. Toma los
+   colores del tema: oscuro sobre fondo claro y al revés. */
+.stage-ui .stage-ui__btn--bio{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  text-decoration:none;
+  background:var(--surface-fg);
+  border-color:var(--surface-fg);
+  color:var(--ui-fg-invertido);
+}
+.stage-ui .stage-ui__btn--bio:hover{ opacity:.82; }
+.stage-ui__btn--bio svg{ width:1em; height:1em; fill:currentColor; flex:none; }
+
 /* "reordenar" aparece recién cuando el visitante movió algo */
 .stage-ui__btn--reset{
   opacity:0;

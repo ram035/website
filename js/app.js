@@ -6,6 +6,9 @@
   "use strict";
 
   var DATA_URL = "data/projects.json";
+  /* id de la página que abre el botón BIO. Se edita desde el panel como
+     cualquier otra página. */
+  var BIO_PAGINA = "info";
 
   var stage   = document.getElementById("stage");
   var layer   = document.getElementById("tokens");
@@ -166,7 +169,9 @@
     if (location.hash) {
       history.replaceState(null, "", location.pathname + location.search);
     }
-    window.ProjectView.close(id ? tokenRect(id) : lastOrigin);
+    // abierta desde un enlace de la superficie: se cierra hacia el mismo lugar
+    var enlace = enlaceDeOrigen && enlaceDeOrigen.id === id ? enlaceDeOrigen.rect : null;
+    window.ProjectView.close(enlace || (id ? tokenRect(id) : lastOrigin));
   }
 
   /* ---------------- pasar de un proyecto a otro ---------------- */
@@ -214,6 +219,7 @@
   }
 
   var origenEnlace = null;
+  var enlaceDeOrigen = null;
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest && e.target.closest('a[href^="#/p/"]');
     if (a) origenEnlace = a.getBoundingClientRect();
@@ -229,7 +235,10 @@
         }
         var abierto = window.ProjectView.currentId();
         if (!abierto) {
-          window.ProjectView.open(p, false, tokenRect(p.id));
+          // si se llegó por un enlace (BIO), la ventana crece desde él
+          if (origenEnlace) lastOrigin = origenEnlace;
+          enlaceDeOrigen = origenEnlace ? { id: p.id, rect: origenEnlace } : null;
+          window.ProjectView.open(p, false, origenEnlace || tokenRect(p.id));
         } else if (abierto !== p.id) {
           if (window.ProjectView.pila && window.ProjectView.pila().indexOf(p.id) >= 0) {
             window.ProjectView.cerrarHasta(p.id);
@@ -426,6 +435,17 @@
     }
   }
 
+  /* ---------------- botón BIO ---------------- */
+
+  // sólo aparece si la página existe: así nunca queda un enlace a la nada
+  function armarBio() {
+    var b = document.getElementById("btnBio");
+    var p = findProject(BIO_PAGINA);
+    if (!b || !p) return;
+    b.href = "#/p/" + p.id;
+    b.hidden = false;
+  }
+
   /* ---------------- idioma ---------------- */
 
   function applyLang() {
@@ -439,6 +459,9 @@
       var b = document.getElementById(par[0]);
       if (b) { b.setAttribute("aria-label", I18N.t(par[1])); b.title = I18N.t(par[1]); }
     });
+
+    var bio = document.getElementById("btnBio");
+    if (bio) { bio.setAttribute("aria-label", I18N.t("bio")); bio.title = I18N.t("bio"); }
 
     var back = document.getElementById("btnBack");
     if (back) back.textContent = I18N.t("back");
@@ -522,6 +545,7 @@
         applySite(data.site);
         if (enMantenimiento(data.site)) { mostrarMantenimiento(data.site); return; }
         render();
+        armarBio();
         buildFilters();
         applyLang();
         actualizarNav();
