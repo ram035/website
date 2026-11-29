@@ -400,14 +400,30 @@
   /* ---------------- lista lateral ---------------- */
 
   function renderList() {
+    var altura = elList.scrollTop;
     elList.innerHTML = "";
     data.projects.forEach(function (p) {
-      var b = document.createElement("button");
-      b.type = "button";
+      // un div y no un <button>: no todos los navegadores dejan arrastrar botones
+      var b = document.createElement("div");
+      b.setAttribute("role", "button");
+      b.tabIndex = 0;
+      b.dataset.id = p.id;
       b.className = "pitem" + (p.id === currentId ? " is-active" : "");
       b.onclick = function () { select(p.id); };
+      b.onkeydown = function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        select(p.id);
+        var nuevo = elList.querySelector('[data-id="' + p.id + '"]');
+        if (nuevo) nuevo.focus();
+      };
+      if (!esBio(p)) {          // BIO no está en la superficie: no se ordena
+        b.draggable = true;
+        b.title = "Arrastrá para cambiar el orden";
+      }
 
       var img = document.createElement("img");
+      img.draggable = false;
       img.className = "pitem__thumb";
       img.alt = "";
       if (p.token && p.token.image) ponerVista(img, p.token.image);
@@ -427,7 +443,87 @@
 
       elList.appendChild(b);
     });
+    elList.scrollTop = altura;
   }
+
+  /* ---------------- ordenar arrastrando ----------------
+     El orden de data.projects es el orden de las miniaturas en el sitio y el
+     de las flechas para pasar de proyecto. Se aplica al guardar. */
+  var TIPO_ARRASTRE = "application/x-proyecto";   // no se mezcla con bloques ni archivos
+  var arrastrado = null;
+
+  function marcarDestino(item, despues) {
+    Array.prototype.forEach.call(elList.children, function (c) {
+      c.classList.toggle("is-antes", c === item && !despues);
+      c.classList.toggle("is-despues", c === item && despues);
+    });
+  }
+
+  // dónde caería: antes o después de qué elemento de la lista
+  function destinoDe(e) {
+    var item = e.target.closest && e.target.closest(".pitem");
+    var despues;
+    if (item) {
+      var r = item.getBoundingClientRect();
+      despues = e.clientY > r.top + r.height / 2;
+    } else {
+      // en el hueco entre dos o debajo del último
+      var items = Array.prototype.slice.call(elList.children);
+      item = items.filter(function (c) { return c.getBoundingClientRect().bottom >= e.clientY; })[0];
+      despues = !item;
+      item = item || items[items.length - 1];
+    }
+    if (!item) return null;
+    if (item.dataset.id === BIO_ID) despues = true;   // BIO queda donde está
+    return { item: item, despues: despues };
+  }
+
+  function moverProyecto(id, destinoId, despues) {
+    if (id === destinoId) return;
+    var ids = data.projects.map(function (p) { return p.id; });
+    var antes = ids.join("\n");
+    var movido = data.projects.splice(ids.indexOf(id), 1)[0];
+    var i = data.projects.map(function (p) { return p.id; }).indexOf(destinoId);
+    data.projects.splice(despues ? i + 1 : i, 0, movido);
+    if (data.projects.map(function (p) { return p.id; }).join("\n") === antes) return;
+    renderList();
+    markDirty();
+    toast("Orden cambiado · se aplica al guardar");
+  }
+
+  elList.addEventListener("dragstart", function (e) {
+    var item = e.target.closest && e.target.closest(".pitem");
+    if (!item) return;
+    arrastrado = item.dataset.id;
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData(TIPO_ARRASTRE, arrastrado);
+    item.classList.add("is-dragging");
+  });
+  elList.addEventListener("dragover", function (e) {
+    var d = arrastrado && destinoDe(e);
+    if (!d) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    marcarDestino(d.item, d.despues);
+  });
+  elList.addEventListener("dragleave", function (e) {
+    if (!elList.contains(e.relatedTarget)) marcarDestino(null);
+  });
+  elList.addEventListener("drop", function (e) {
+    var d = arrastrado && destinoDe(e);
+    if (!d) return;
+    e.preventDefault();
+    var id = arrastrado;
+    arrastrado = null;
+    marcarDestino(null);
+    moverProyecto(id, d.item.dataset.id, d.despues);
+  });
+  elList.addEventListener("dragend", function () {
+    arrastrado = null;
+    Array.prototype.forEach.call(elList.children, function (c) {
+      c.classList.remove("is-dragging", "is-antes", "is-despues");
+    });
+  });
 
   /* ---------------- formulario ---------------- */
 
