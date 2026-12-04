@@ -230,13 +230,43 @@ function bodyJson(req, limit = 12 * 1024 * 1024) {
   });
 }
 
-async function nextProjectId(data) {
-  const used = new Set(data.projects.map(p => p.id));
+// "Ahora sí" → "ahora-si": minúsculas, sin tildes, guiones entre palabras.
+function slugDeTitulo(t) {
+  return String(t || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40)
+    .replace(/-+$/g, "");
+}
+
+// Nombres que no se pueden usar: los que Windows no deja como carpeta y "bio",
+// que es la subpágina fija del botón BIO (la crea el panel).
+const RESERVADOS = /^(con|prn|aux|nul|com[1-9]|lpt[1-9]|bio)$/;
+
+// El id por defecto sale del título. Si ya está usado (como id, alias o
+// carpeta; sin distinguir mayúsculas, como Windows) se agrega -2, -3…
+// Si el título no deja ningún carácter útil, se usa el número (proj0001).
+async function nextProjectId(data, titulo) {
+  const usados = new Set();
+  data.projects.forEach(p => [p.id].concat(p.aliases || []).forEach(n => usados.add(String(n).toLowerCase())));
   try {
-    (await fsp.readdir(PROJECTS_DIR)).forEach(d => used.add(d));
+    (await fsp.readdir(PROJECTS_DIR)).forEach(d => usados.add(d.toLowerCase()));
   } catch (e) {}
+  const libre = n => !usados.has(n) && !RESERVADOS.test(n);
+
+  const base = slugDeTitulo(titulo);
+  if (base) {
+    if (libre(base)) return base;
+    for (let n = 2; n < 1000; n++) {
+      const sufijo = "-" + n;
+      const candidato = base.slice(0, 40 - sufijo.length).replace(/-+$/g, "") + sufijo;
+      if (libre(candidato)) return candidato;
+    }
+  }
   let n = 1;
-  while (used.has("proj" + String(n).padStart(4, "0"))) n++;
+  while (!libre("proj" + String(n).padStart(4, "0"))) n++;
   return "proj" + String(n).padStart(4, "0");
 }
 
@@ -264,7 +294,7 @@ async function api(req, res, pathname, query) {
   if (pathname === "/api/project" && method === "POST") {
     const body = await bodyJson(req).catch(() => ({}));
     const data = await readData();
-    const id = safeId(body.id) || await nextProjectId(data);
+    const id = safeId(body.id) || await nextProjectId(data, body.title);
     if (data.projects.some(p => p.id === id)) {
       return json(res, 409, { error: "Ya existe un proyecto con ese id." });
     }
@@ -309,6 +339,9 @@ async function api(req, res, pathname, query) {
       return json(res, 400, { error: "Nombre inválido: sólo letras, números, guion y guion bajo (hasta 40)." });
     }
     if (from === to) return json(res, 400, { error: "Es el mismo nombre." });
+    if (to.toLowerCase() === "bio" && from !== "bio") {
+      return json(res, 409, { error: "\"bio\" está reservado para la página del botón BIO." });
+    }
     const data = await readData();
     const project = data.projects.find(p => p.id === from);
     if (!project) return json(res, 404, { error: "No existe el proyecto " + from + "." });
